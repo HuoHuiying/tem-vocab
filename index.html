@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>专四单词记忆工具</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        body {
+            max-width:700px;
+            margin:40px auto;
+            padding:20px;
+            background:#f5f7fa;
+        }
+        .container{
+            background:white;
+            padding:30px;
+            border-radius:12px;
+            box-shadow:0 3px 12px #00000018;
+            text-align:center;
+        }
+        h1{
+            font-size:26px;
+            margin-bottom:24px;
+            color:#2c3e50;
+        }
+        .word{
+            font-size:34px;
+            font-weight:bold;
+            margin:20px 0;
+            color:#165DFF;
+        }
+        .meaning{
+            font-size:22px;
+            color:#666;
+            display:none;
+            margin-bottom:30px;
+        }
+        .btn-group{
+            display:flex;
+            gap:12px;
+            justify-content:center;
+            flex-wrap:wrap;
+        }
+        button{
+            padding:10px 20px;
+            border:none;
+            border-radius:6px;
+            font-size:16px;
+            cursor:pointer;
+        }
+        #showBtn{
+            background:#165DFF;
+            color:white;
+        }
+        #nextBtn{
+            background:#27ae60;
+            color:white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>专四单词自测工具</h1>
+        <div class="word" id="word"></div>
+        <div class="meaning" id="meaning"></div>
+        <div class="btn-group">
+            <button id="showBtn">显示释义</button>
+            <button id="nextBtn">下一个单词</button>
+        </div>
+    </div>
+
+    <script>
+        //专四单词库，可以后续自行扩充
+        const wordList = [
+            {word:"ambiguous", mean:"adj.模棱两可的"},
+            {word:"conscientious", mean:"adj.认真的，尽责的"},
+            {word:"dilemma", mean:"n.困境，两难境地"},
+            {word:"explicit", mean:"adj.明确的，清晰的"},
+            {word:"facilitate", mean:"v.促进，使便利"},
+            {word:"hamper", mean:"v.妨碍，阻碍"},
+            {word:"jeopardize", mean:"v.危及，损害"},
+            {word:"mitigate", mean:"v.减轻，缓和"},
+            {word:"notorious", mean:"adj.臭名昭著的"},
+            {word:"perspective", mean:"n.观点，视角"}
+        ];
+        let currentIndex = 0;
+        const wordDom = document.getElementById("word");
+        const meanDom = document.getElementById("meaning");
+        const showBtn = document.getElementById("showBtn");
+        const nextBtn = document.getElementById("nextBtn");
+
+        function loadWord(){
+            currentIndex = Math.floor(Math.random() * wordList.length);
+            wordDom.innerText = wordList[currentIndex].word;
+            meanDom.innerText = wordList[currentIndex].mean;
+            meanDom.style.display = "none";
+        }
+        showBtn.onclick = ()=>{
+            meanDom.style.display = "block";
+        }
+        nextBtn.onclick = ()=>{
+            loadWord();
+        }
+        loadWord();
+    </script>
+</body>
+</html>
